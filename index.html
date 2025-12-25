@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EGD | Makine Bakım Onarım • Endüstriyel Bakım • Montaj</title>
+  <meta name="description" content="EGD: Makine bakım onarım, endüstriyel makine bakımı, mekanik bakım, yedek parça satışı, ev tamiri ve montaj hizmetleri." />
+
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --text:#eaf0ff;
+      --muted:#aab6d6;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 18px 48px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(94,234,212,.18), transparent 60%),
+                  radial-gradient(900px 420px at 95% 10%, rgba(96,165,250,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1120px; margin:0 auto; padding:18px 18px}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,25,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:10px; min-width:220px}
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(94,234,212,.20), rgba(96,165,250,.20));
+      border:1px solid var(--line);
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    .brand strong{display:block}
+    .brand .muted{font-size:12px; color:var(--muted)}
+    nav{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    nav a{color:var(--muted)}
+    nav a:hover{color:var(--text)}
+    .ctaRow{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:650;
+    }
+    .btn:hover{background: rgba(255,255,255,.06)}
+    .btn.primary{
+      border:0;
+      background: linear-gradient(135deg, rgba(94,234,212,.95), rgba(96,165,250,.95));
+      color:#06111b;
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+      font-size:12px;
+    }
+
+    .hero{padding:34px 0 18px}
+    .heroGrid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; align-items:stretch}
+    h1{font-size:44px; margin:10px 0 10px; letter-spacing:-.6px}
+    p{line-height:1.65; margin:0 0 12px; color:rgba(234,240,255,.92)}
+    .mutedTxt{color:var(--muted)}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+    .kpi{padding:12px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.02)}
+    .kpi b{display:block; font-size:18px}
+    .kpi span{color:var(--muted); font-size:12px}
+
+    .section{margin-top:24px}
+    .sectionTitle{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+    h2{margin:0; font-size:26px}
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+    .service h3{margin:10px 0 6px; font-size:18px}
+    .service p{margin:0 0 10px; color:var(--muted)}
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:6px 0}
+
+    .contactGrid{display:grid; grid-template-columns:1.35fr .65fr; gap:12px; margin-top:12px}
+    label{display:block; font-size:12px; color:var(--muted); margin-top:10px}
+    input, textarea{
+      width:100%;
+      margin-top:6px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      font: inherit;
+      outline:none;
+    }
+    input:focus, textarea:focus{border-color: rgba(94,234,212,.55)}
+    .note{font-size:12px; color:var(--muted); margin-top:10px}
+
+    .mapWrap{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    iframe{width:100%; height:340px; border:0}
+    footer{
+      margin-top:26px;
+      border-top:1px solid var(--line);
+      padding:16px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .fab{
+      position:fixed; right:16px; bottom:16px; z-index:30;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .fab a{
+      width:52px; height:52px; border-radius:18px;
+      display:grid; place-items:center;
+      box-shadow: var(--shadow);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+    }
+    .fab a:hover{background: rgba(255,255,255,.10)}
+    .icon{width:20px; height:20px}
+    @media(max-width:980px){
+      .heroGrid{grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
+      .contactGrid{grid-template-columns:1fr}
+      h1{font-size:34px}
+      nav{display:none}
+      .kpis{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="logo">EGD</div>
+      <div>
+        <strong>EGD Makine Bakım</strong>
+        <span class="muted">Bakım • Onarım • Mekanik • Montaj</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#tanitim">Tanıtım</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#harita">Harita</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <div class="ctaRow">
+      <a class="btn" href="tel:+905352566255">Ara</a>
+      <a class="btn primary" href="#iletisim">Hızlı Teklif</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- TANITIM -->
+  <section id="tanitim" class="hero">
+    <div class="heroGrid">
+      <div>
+        <span class="chip">Aynı gün dönüş • Şeffaf fiyat • Kaliteli işçilik</span>
+        <h1>Makine Bakım ve Onarımda Güvenilir Çözüm</h1>
+        <p>
+          <b>EGD</b>; <b>Makine Bakım Onarım</b>, <b>Endüstriyel Makine Bakımı</b>,
+          <b>Mekanik Bakım</b>, <b>Makine Yedek Parça Satışı</b>, <b>Ev Tamir</b> ve
+          <b>Montaj Hizmeti</b> alanlarında hızlı ve güvenilir hizmet sunar.
+        </p>
+        <p class="mutedTxt">Teklif için WhatsApp’tan yazabilir veya doğrudan arayabilirsiniz.</p>
+
+        <div class="ctaRow" style="flex-wrap:wrap; margin-top:14px;">
+          <a class="btn primary" href="#hizmetler">Hizmetleri Gör</a>
+          <a class="btn" href="#harita">Konumu Aç</a>
+          <a class="btn" target="_blank"
+             href="https://wa.me/905352566255?text=Merhaba%20EGD%2C%20makine%20bak%C4%B1m%20ve%20onar%C4%B1m%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">
+            WhatsApp
+          </a>
+          <a class="btn" href="mailto:emirhanbektas3455@gmail.com?subject=EGD%20Teklif%20Talebi">Mail</a>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><b>Hızlı Müdahale</b><span>Planlı/acıla göre dönüş</span></div>
+          <div class="kpi"><b>Mekanik Uzmanlık</b><span>Bakım, onarım, revizyon</span></div>
+          <div class="kpi"><b>Yedek Parça</b><span>Doğru parça – hızlı tedarik</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;">Hızlı İletişim</h3>
+        <p class="mutedTxt" style="margin:0 0 12px;">Tek tuşla ulaşın:</p>
+        <div class="ctaRow" style="flex-wrap:wrap;">
+          <a class="btn primary" target="_blank" href="https://wa.me/905352566255">WhatsApp</a>
+          <a class="btn" href="tel:+905352566255">Telefon</a>
+          <a class="btn" href="mailto:emirhanbektas3455@gmail.com">Mail</a>
+        </div>
+        <ul>
+          <li>Endüstriyel makine bakım-onarım</li>
+          <li>Mekanik bakım & montaj</li>
+          <li>Ev tamir hizmeti</li>
+        </ul>
+        <p class="note">Çalışma saatleri/ilçe bilgisini istersen ekleriz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HİZMETLER -->
+  <section id="hizmetler" class="section">
+    <div class="sectionTitle">
+      <h2>Hizmetler</h2>
+      <span class="mutedTxt">İhtiyaca göre teklif / parça</span>
+    </div>
+
+    <div class="grid3">
+      <div class="card service">
+        <span class="chip">Endüstriyel</span>
+        <h3>Makine Bakım Onarım</h3>
+        <p>Arıza tespiti, mekanik onarım ve periyodik bakım hizmetleri.</p>
+        <ul>
+          <li>Arıza giderme ve onarım</li>
+          <li>Periyodik bakım planı</li>
+          <li>Revizyon & iyileştirme</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <span class="chip">Mekanik</span>
+        <h3>Mekanik Bakım & Montaj</h3>
+        <p>Kurulum, montaj ve mekanik servis işlemleri.</p>
+        <ul>
+          <li>Makine/ekipman montajı</li>
+          <li>Mekanik parça değişimi</li>
+          <li>Güvenli ve temiz işçilik</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <span class="chip">Tedarik</span>
+        <h3>Yedek Parça Satışı</h3>
+        <p>İhtiyacınıza uygun orijinal/muadil parça temini.</p>
+        <ul>
+          <li>Doğru parça seçimi desteği</li>
+          <li>Hızlı tedarik</li>
+          <li>Uygun maliyetli çözüm</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <span class="chip">Endüstriyel</span>
+        <h3>Endüstriyel Makine Bakımı</h3>
+        <p>Üretim hattı makinelerinde bakım ve verimlilik odaklı servis.</p>
+        <ul>
+          <li>Bakım kontrol & raporlama</li>
+          <li>Duruş süresini azaltma</li>
+          <li>Planlı bakım uygulaması</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <span class="chip">Ev / İş yeri</span>
+        <h3>Ev Tamir Hizmeti</h3>
+        <p>Ev ve iş yerleri için küçük mekanik tamir ve kurulum işleri.</p>
+        <ul>
+          <li>Temel tamir & bakım</li>
+          <li>Montaj desteği</li>
+          <li>Hızlı çözüm</li>
+        </ul>
+      </div>
+
+      <div class="card service">
+        <span class="chip">Teklif</span>
+        <h3>Keşif & Teklif</h3>
+        <p>İhtiyaca göre yönlendirme ve net teklif.</p>
+        <ul>
+          <li>WhatsApp’tan hızlı bilgi</li>
+          <li>Telefonla ön değerlendirme</li>
+          <li>İş kapsamına göre fiyat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARİTA -->
+  <section id="harita" class="section">
+    <div class="sectionTitle">
+      <h2>Konum</h2>
+      <span class="mutedTxt">Yol tarifi ile kolay ulaşım</span>
+    </div>
+
+    <div class="card" style="padding:12px;">
+      <div class="ctaRow" style="flex-wrap:wrap; margin-bottom:10px;">
+        <a class="btn primary" target="_blank" href="https://maps.app.goo.gl/JtAnG5y9vdUkpf947">Yol Tarifi Al</a>
+        <a class="btn" target="_blank" href="https://maps.app.goo.gl/JtAnG5y9vdUkpf947">Google Haritalar’da Aç</a>
+      </div>
+
+      <div class="mapWrap">
+        <iframe
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3013.806000141328!2d29.15478394127808!3d40.941918804990856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac583b88b45ed%3A0xdb7da41a571a4a13!2sEGD%20Makine%20Bak%C4%B1m%20%26%20Ev%20Tamir%20Servisi!5e0!3m2!1str!2str!4v1766675197955!5m2!1str!2str">
+        </iframe>
+      </div>
+
+      <p class="note">Konum bilgisi Google Harita üzerinden güncellenir.</p>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim" class="section">
+    <div class="sectionTitle">
+      <h2>İletişim & Teklif Formu</h2>
+      <span class="mutedTxt">Form mesajları mailine düşer</span>
+    </div>
+
+    <div class="contactGrid">
+      <div class="card">
+        <form id="quoteForm" action="https://formspree.io/f/mykgrblw" method="POST">
+          <label>Ad Soyad
+            <input name="name" placeholder="Ad Soyad" required />
+          </label>
+
+          <label>Telefon
+            <input name="phone" placeholder="05xx xxx xx xx" required />
+          </label>
+
+          <label>Hizmet / Konu
+            <input name="subject" placeholder="Makine bakım, montaj, yedek parça..." />
+          </label>
+
+          <label>Mesaj
+            <textarea name="message" rows="4" placeholder="İhtiyacınızı kısaca yazın..." required></textarea>
+          </label>
+
+          <input type="hidden" name="_subject" value="EGD Web Sitesi Teklif Talebi" />
+
+          <div class="ctaRow" style="flex-wrap:wrap; margin-top:12px;">
+            <button class="btn primary" type="submit">Gönder</button>
+            <a class="btn" target="_blank"
+               href="https://wa.me/905352566255?text=Merhaba%20EGD%2C%20teklif%20almak%20istiyorum.%20Hizmet%3A%20...%20">
+              WhatsApp’tan Yaz
+            </a>
+          </div>
+
+          <div id="formStatus" class="note"></div>
+          <div class="note">
+            İlk gönderimde Formspree mailine “confirm” isteği atabilir. Onaylayınca tüm mesajlar düşer.
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;">Direkt Ulaş</h3>
+        <div class="ctaRow" style="flex-wrap:wrap;">
+          <a class="btn primary" target="_blank" href="https://wa.me/905352566255">WhatsApp</a>
+          <a class="btn" href="tel:+905352566255">Telefon</a>
+          <a class="btn" href="mailto:emirhanbektas3455@gmail.com">Mail</a>
+        </div>
+        <ul>
+          <li>Makine bakım-onarım</li>
+          <li>Endüstriyel bakım</li>
+          <li>Montaj & ev tamir</li>
+          <li>Yedek parça</li>
+        </ul>
+        <p class="note">İstersen “Bölge: İstanbul / Maltepe” gibi bilgi ekleriz.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="y"></span> EGD Makine Bakım Onarım • Tüm hakları saklıdır
+  </div>
+</footer>
+
+<div class="fab">
+  <a target="_blank" href="https://wa.me/905352566255?text=Merhaba%20EGD%2C%20bilgi%20almak%20istiyorum.">
+    <svg class="icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 3C9.4 3 4 8.2 4 14.7c0 2.2.7 4.4 2 6.3L5 29l8.2-1.9c1.8 1 3.9 1.6 5.9 1.6 6.6 0 12-5.2 12-11.7S22.6 3 16 3Z" stroke="rgba(234,240,255,.85)" stroke-width="1.4"/>
+      <path d="M13.7 10.4c-.3-.6-.6-.6-.8-.6h-.6c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3 0 1.7 1.2 3.4 1.4 3.7.2.2 2.4 3.7 5.9 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5s-1.9-.9-2.2-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.2-2-2.6-.2-.3 0-.5.1-.6.2-.2.4-.4.6-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.8-2.1-1-2.6Z" fill="rgba(234,240,255,.9)"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('quoteForm');
+  const statusEl = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = "Gönderiliyor...";
+    try{
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+      if(res.ok){
+        statusEl.textContent = "Mesajınız gönderildi ✅ En kısa sürede dönüş yapacağız.";
+        form.reset();
+      } else {
+        statusEl.textContent = "Gönderim başarısız oldu. WhatsApp’tan yazabilirsiniz.";
+      }
+    }catch(err){
+      statusEl.textContent = "Bağlantı hatası. WhatsApp’tan yazabilirsiniz.";
+    }
+  });
+</script>
+
+</body>
+</html>
